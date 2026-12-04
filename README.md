@@ -1,125 +1,208 @@
 # EventHorizon Crypto
 
-**BTC/USDT 5-second directional prediction research.**  
-Honest validation, documented limitations and an economic-viability case study.
+> **Short-horizon cryptocurrency prediction research with honest validation and economic evaluation.**
+
+EventHorizon Crypto is a quantitative research project developed under **EventHorizon-AI**, the applied research division of EventHorizon.
+
+The project investigated whether short-horizon BTC/USDT price movements contain predictable directional signals and whether such signals could retain economic value under simulated execution constraints.
+
+The research explored machine learning architectures, temporal validation, statistical uncertainty and simulated maker execution.
+
+**Project status: Research completed for the current iteration. Development is currently on hold.**
 
 ---
 
-## Status
+## Research Overview
 
-🔎 **Research case study — economically unviable.**
+The project focused primarily on H0, defined as directional prediction over the next five seconds.
 
-EventHorizon Crypto explores short-horizon BTC/USDT directional prediction.
-The project includes model research, temporal validation, uncertainty
-estimation and a simulated maker-execution study.
+The research examined:
 
-Under the evaluated execution assumptions, the strategy was economically
-unviable. This negative result is published as part of the project’s
-commitment to honest research.
+- Multi-horizon and H0-focused predictive models.
+- Temporal validation with embargo.
+- Walk-forward analysis and temporal stability.
+- Block bootstrap and paired gap bootstrap.
+- Permutation testing.
+- Simulated maker execution and fee sensitivity.
+- The distinction between predictive accuracy and economic viability.
 
----
-
-## What Was Evaluated
-
-The economic case study used the checkpoint:
-
-```text
-mente_h0_v2_h0_20260717_161041.pt
-```
-
-This model was evaluated on H0 — directional prediction over the next five
-seconds — using a temporal validation period.
-
-The evaluation included:
-
-- Simulated maker limit orders
-- A one-tick distance from the current price
-- A five-second order-waiting window
-- Trade closure five seconds after the signal
-- Maker-fee sensitivity analysis
-
-Under the evaluated assumptions, the strategy was economically unviable.
+The central research question was not simply whether a model could achieve high validation accuracy, but whether its predictive performance could translate into an economically viable strategy.
 
 ---
 
-## Research Models
+## Research Results
 
-| Model | Scope | Validation result | Status |
+Two principal model configurations were investigated.
+
+| Model | Scope | Validation result | Interpretation |
 |---|---|---:|---|
-| **Multi-horizon model** | H0–H9 | 51.2% mean honest-validation accuracy; H0 59.9% | Research |
-| **H0-focused model** | H0 only | 60.7% H0 validation accuracy | Research |
+| **Multi-horizon model** | H0–H9 | 51.2% mean honest-validation accuracy; H0 59.9% | Research result |
+| **H0-focused model** | H0 only | 60.7% H0 validation accuracy | Validation result, not final proof |
 
-These results come from validation sets used for checkpoint selection and
-early stopping. They should not be interpreted as final out-of-sample
-performance.
+### Important distinction
 
----
+The 60.7% H0 accuracy came from a validation set used for checkpoint selection and early stopping.
 
-## System Overview
+It must not be interpreted as final out-of-sample performance or evidence of a tradable edge.
 
-| Component | Description |
-|---|---|
-| **Model** | Custom Transformer, BiLSTM and cross-attention architecture |
-| **Horizons** | 10 simultaneous horizons, from 5 seconds to 1 day |
-| **Features** | 14 engineered features, including returns, technical indicators, volume and order-flow proxies |
-| **Training** | AdamW, balanced loss across horizons |
-| **Validation** | Temporal validation, block bootstrap and permutation testing |
-| **Deployment research** | Simulated maker execution, PnL and fee sensitivity |
+A validation set supports model selection. An independent, untouched test set is required for a final unbiased evaluation after the model and checkpoint have been fixed.
 
----
-
-## Validation Pipeline
-
-The research pipeline includes:
-
-- Temporal validation with embargo between training and evaluation
-- Walk-forward analysis
-- Block bootstrap for uncertainty estimation
-- Paired gap bootstrap comparing model and baseline
-- Permutation testing with shuffled targets and aligned masks
-
-The validation methodology is available through the standalone library:
-
-**[honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit)**
+The research did not establish a final independent out-of-sample predictive edge.
 
 ---
 
 ## Economic-Viability Study
 
-The economic study simulated maker limit orders rather than assuming
-immediate execution at the current price.
+The economic evaluation investigated whether the predictive signal could produce positive results under a simulated maker-order execution model.
 
-For a buy signal, the simulation placed a limit order one tick below the
-current price. For a sell signal, it placed a limit order one tick above.
-An order was considered filled if the relevant high or low touched the limit
-price within five seconds.
+The study used the following checkpoint:
 
-The trade was then closed at the price five seconds after the signal.
+```text
+mente_h0_v2_h0_20260717_161041.pt
+```
 
-### Honest limitations
+This checkpoint was evaluated using a simulated execution procedure rather than assuming immediate execution at the current market price.
 
-- The evaluation period was also used for checkpoint selection.
-- The simulation assumes that a limit order fills when price touches its
-  level; it does not model queue position, partial fills or adverse selection.
-- Signals may overlap; the simulation does not model position limits, order
-  cancellation or risk management.
-- The displayed execution test used a zero maker fee; fee sensitivity was
-  evaluated separately.
+### Simulation assumptions
+
+| Parameter | Assumption |
+|---|---|
+| Execution type | Maker limit orders |
+| Buy order | One tick below current price |
+| Sell order | One tick above current price |
+| Order waiting window | Five seconds |
+| Trade closure | Five seconds after the signal |
+| Fill condition | Relevant price high or low touches the limit |
+| Fee analysis | Maker-fee sensitivity analysis |
+
+The economic simulation used a different checkpoint from the best H0 validation result. Consequently, the predictive validation result and the economic evaluation must not be treated as measurements of the same model configuration.
+
+### Result
+
+<badge color="danger">Economically unviable</badge>
+
+Under the evaluated execution assumptions, the strategy was economically unviable.
+
+The research therefore did not establish that the observed validation accuracy could be converted into a profitable trading strategy.
+
+---
+
+## Validation Methodology
+
+The research pipeline included several complementary evaluation procedures.
+
+### Temporal validation
+
+- Chronological separation between training and evaluation.
+- Embargo between training and evaluation periods.
+- Walk-forward analysis.
+- Temporal-stability analysis across partitions.
+
+### Statistical uncertainty
+
+- Moving block bootstrap for uncertainty estimation.
+- Paired gap bootstrap comparing model and baseline.
+- Evaluation procedures designed to preserve relevant temporal dependence.
+
+### Permutation testing
+
+Permutation tests were used to investigate whether observed predictive performance could be distinguished from results obtained under shuffled targets and aligned evaluation masks.
+
+These procedures were part of the research methodology, not proof of a generalizable trading edge.
+
+---
+
+## Research Limitations
+
+The findings must be interpreted within their experimental context.
+
+- The 60.7% H0 result came from a validation set used for checkpoint selection.
+- No final independent out-of-sample edge was established.
+- The economic simulation used a different checkpoint from the best H0 validation result.
+- A limit order was considered filled when the relevant price touched its level. Queue position, partial fills and adverse selection were not modeled.
+- Signals could overlap. Position limits, order cancellation and comprehensive risk management were not modeled.
+- The displayed execution test used a zero maker fee; fee sensitivity was evaluated separately.
 - Results are specific to BTC/USDT data and the evaluated period.
+- Simulated execution does not establish real-world execution quality.
 
-**Conclusion:** the strategy was economically unviable under the tested
-execution assumptions.
+### Historical false positives and validation improvements
 
+Initial research iterations produced inflated accuracy estimates due to issues involving autocorrelation and temporal leakage.
+
+These findings motivated stricter temporal validation procedures and additional auditing of the research pipeline.
+
+This history is important: identifying and correcting misleading results is part of the research outcome, not something to omit from the final record.
+
+---
+
+## What Was Learned
+
+The project produced several important methodological lessons:
+
+- Short-horizon financial data can contain strong autocorrelation that makes naive validation misleading.
+- Temporal leakage can produce artificially optimistic predictive results.
+- Validation accuracy does not establish independent out-of-sample performance.
+- Predictive performance does not automatically translate into economic value.
+- Execution assumptions, fees and market microstructure can fundamentally change a strategy's results.
+- Negative results and documented limitations are essential parts of rigorous quantitative research.
+
+---
+
+## Technical Overview
+
+| Component | Description |
+|---|---|
+| Predictive architecture | Custom Transformer, BiLSTM and cross-attention |
+| Prediction horizons | 10 horizons, from 5 seconds to 1 day |
+| Feature engineering | 14 features, including returns, technical indicators, volume and order-flow proxies |
+| Training | AdamW with balanced loss across horizons |
+| Validation | Temporal validation, walk-forward analysis and embargo |
+| Uncertainty | Block bootstrap and paired gap bootstrap |
+| Statistical testing | Permutation testing |
+| Economic evaluation | Simulated maker execution, PnL and fee sensitivity |
+
+---
+
+## Validation Infrastructure
+
+The research used a dedicated validation methodology that was subsequently extracted into a standalone library:
+
+**[Honest Validation Toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit)**
+
+The toolkit supports reusable validation and statistical evaluation procedures across research projects.
+
+---
+
+## Project Status
+
+EventHorizon Crypto is currently **on hold**.
+
+The current research iteration is frozen. No active trading deployment, commercially viable strategy or independently confirmed predictive edge is claimed.
+
+The repository is maintained as a historical technical research record, documenting both the experiments and the limitations discovered during development.
+
+---
+
+## EventHorizon
+
+EventHorizon is an independent technology organization with two complementary areas:
+
+- **EventHorizon-Web** — software engineering, websites, web applications and digital systems.
+- **EventHorizon-AI** — applied research in machine learning, forecasting and quantitative methods.
+
+Crypto is part of the EventHorizon-AI research portfolio.
 
 ---
 
 ## Links
 
-- [EventHorizon-AI Hub](https://github.com/EventHorizon-ia/EventHorizon)
-- [Crypto Research](https://github.com/EventHorizon-ia/crypto-h0-edge)
-- [Public Audit Dashboard](https://eventhorizon-ia.github.io/trader-ai/dashboard-en.html)
+| Resource | Repository |
+|---|---|
+| EventHorizon Hub | [EventHorizon](https://github.com/EventHorizon-ia/EventHorizon) |
+| Demand Research | [eventhorizon-demand](https://github.com/EventHorizon-ia/eventhorizon-demand) |
+| Crypto Research | [eventhorizon-crypto](https://github.com/EventHorizon-ia/eventhorizon-crypto) |
+| Validation Infrastructure | [honest-validation-toolkit](https://github.com/EventHorizon-ia/honest-validation-toolkit) |
 
 ---
 
-*EventHorizon Crypto — honest research, documented limitations and negative
-results.*
+*EventHorizon — Engineering what comes next.*
